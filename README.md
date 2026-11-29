@@ -128,9 +128,9 @@ Role: **Label** = what we predict · **Feature** = model input · **Not used** =
 
 ### 4.2 Preprocessing
 
-- **Log transform:** ___ (which columns, and why)
+- **Log transform:** log1p on the 11 count-like features (la, ld, nf, nd, ns, ndev, age, nuc, aexp, arexp, asexp). They were heavily right-skewed (e.g. ld 13.7, la 8.5); after the transform all are between −0.7 and 2.1.
 - **Scaling:** ___ (fit on train only)
-- **`fix` column:** ___
+- **`fix` column:** converted from bool to 0/1. Not log-transformed, since it is already binary.
 - **Class imbalance handling:** ___
 
 ### 4.3 Models
