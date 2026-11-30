@@ -131,13 +131,13 @@ Role: **Label** = what we predict · **Feature** = model input · **Not used** =
 - **Log transform:** log1p on the 11 count-like features (la, ld, nf, nd, ns, ndev, age, nuc, aexp, arexp, asexp). They were heavily right-skewed (e.g. ld 13.7, la 8.5); after the transform all are between −0.7 and 2.1.
 - **Scaling:** StandardScaler, fit on the training set only, then applied to validation and test with the training mean and std. All 13 features are scaled, including fix.
 - **`fix` column:** converted from bool to 0/1. Not log-transformed, since it is already binary.
-- **Class imbalance handling:** ___
+- **Class imbalance handling:** class_weight="balanced" (training set is 32 % buggy), so buggy commits get more weight in training. The same approach is used for CatBoost.
 
 ### 4.3 Models
 
 | Model | Key settings |
 |---|---|
-| Baseline: ___ | ___ |
+| Baseline: Logistic regression | class_weight="balanced", max_iter=1000, random_state=42, on log1p + StandardScaler features |
 | CatBoost | ___ |
 
 ### 4.4 Evaluation metrics
