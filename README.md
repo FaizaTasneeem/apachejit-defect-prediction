@@ -143,7 +143,7 @@ Role: **Label** = what we predict · **Feature** = model input · **Not used** =
 ### 4.4 Evaluation metrics
 
 - Precision, Recall, F1, ROC-AUC, PR-AUC
-- **PR-AUC of a random model** (= test-set buggy share): ___
+- **PR-AUC of a random model** (= test-set buggy share): 0.178
 
 ---
 
@@ -153,15 +153,15 @@ Role: **Label** = what we predict · **Feature** = model input · **Not used** =
 
 | Model | Precision | Recall | F1 | ROC-AUC | PR-AUC |
 |---|---|---|---|---|---|
-| Random (reference) | — | — | — | 0.50 | ___ |
-| Baseline: ___ | ___ | ___ | ___ | ___ | ___ |
+| Random (reference) | — | — | — | 0.50 | 0.178 |
+| Baseline: Logistic regression | 0.361 | 0.852 | 0.507 | 0.859 | 0.635 |
 | CatBoost | ___ | ___ | ___ | ___ | ___ |
 
 ### 5.2 Cross-validation (time-series folds)
 
 | Model | Mean F1 (± std) | Mean ROC-AUC (± std) | Mean PR-AUC (± std) |
 |---|---|---|---|
-| Baseline: ___ | ___ | ___ | ___ |
+| Baseline: Logistic regression | ___ | ___ | ___ |
 | CatBoost | ___ | ___ | ___ |
 
 _Number of folds and how they were built:_ ___
