@@ -138,7 +138,7 @@ Role: **Label** = what we predict · **Feature** = model input · **Not used** =
 | Model | Key settings |
 |---|---|
 | Baseline: Logistic regression | class_weight="balanced", max_iter=1000, random_state=42, on log1p + StandardScaler features |
-| CatBoost | ___ |
+| CatBoost | auto_class_weights="Balanced", iterations=1000 (stopped at 318 via early_stopping_rounds=50 on val AUC), learning_rate=0.05, depth=6, random_seed=42, on raw features |
 
 ### 4.4 Evaluation metrics
 
@@ -155,7 +155,7 @@ Role: **Label** = what we predict · **Feature** = model input · **Not used** =
 |---|---|---|---|---|---|
 | Random (reference) | — | — | — | 0.50 | 0.178 |
 | Baseline: Logistic regression | 0.361 | 0.852 | 0.507 | 0.859 | 0.635 |
-| CatBoost | ___ | ___ | ___ | ___ | ___ |
+| CatBoost | 0.406 | 0.843 | 0.548 | 0.880 | 0.698 |
 
 ### 5.2 Cross-validation (time-series folds)
 
