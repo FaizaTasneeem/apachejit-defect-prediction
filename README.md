@@ -157,15 +157,6 @@ Role: **Label** = what we predict · **Feature** = model input · **Not used** =
 | Baseline: Logistic regression | 0.361 | 0.852 | 0.507 | 0.859 | 0.635 |
 | CatBoost | 0.406 | 0.843 | 0.548 | 0.880 | 0.698 |
 
-### 5.2 Cross-validation (time-series folds)
-
-| Model | Mean F1 (± std) | Mean ROC-AUC (± std) | Mean PR-AUC (± std) |
-|---|---|---|---|
-| Baseline: Logistic regression | ___ | ___ | ___ |
-| CatBoost | ___ | ___ | ___ |
-
-_Number of folds and how they were built:_ ___
-
 ---
 
 ## 6. Explainability (SHAP)
@@ -175,23 +166,22 @@ _Number of folds and how they were built:_ ___
 ![SHAP summary plot](figures/shap_summary.png)
 
 _Top features and what they mean:_
-1. ___
-2. ___
-3. ___
+1. **la (lines added, 1.024):** The strongest signal overall. Commits adding many lines (red) push predictions strongly toward buggy, while tiny additions (blue) push far toward clean.
+2. **fix (bug-fix commit, 0.760):** A sharp split — commits marked as fixing an existing bug (fix = 1, red) push heavily toward buggy (+1.5 to +4.0 log-odds), reflecting that bug fixes often touch complex code and introduce new regressions.
+3. **ld (lines deleted, 0.284):** Very small deletions (blue) push toward clean, while larger deletions tend to push toward buggy.
 
 ### 6.2 One example commit
 
-![SHAP waterfall plot](figures/shap_waterfall.png)
+![SHAP waterfall plot](figures/shap_waterfall_fp.png)
 
-_Why the model flagged this commit:_ ___
+_Why the model flagged this commit:_ CatBoost flagged it for almost the same pattern (fix = 1 +3.53, ld = 95 +0.71, nf = 48 files +0.52, la = 117 +0.43, nuc = 50.33 +0.35), pushing the log-odds to 6.231. Only a long time since the files were last changed (age = 265.96, -0.20) nudged it slightly toward clean. Either this large fix was genuinely clean, or — because it was made in 2019 near the end of the dataset — a bug introduced by it had not been discovered yet.
 
 ---
 
 ## 7. Limitations
 
-- **Label latency:** ___
-- ___
-- ___
+- **Label latency:** The test set covers 2018–2019, where the buggy rate drops to 17.75% (versus ~32% in train and validation). Recent commits had less time for bugs to be reported and linked, so some commits labelled "clean" may actually contain undiscovered bugs — lowering measured precision and inflating false positives.
+- **Dataset labelling gap (apache/hadoop):** None of the 11,964 apache/hadoop commits were labelled buggy, while hadoop-hdfs (76%) and hadoop-mapreduce (63%) had the highest buggy rates. Excluding apache/hadoop removed 11% of the dataset (106,674 → 94,710 commits).
 
 ---
 
@@ -208,4 +198,4 @@ _Why the model flagged this commit:_ ___
 
 1. H. Keshavarz and M. Nagappan, "ApacheJIT: A Large Dataset for Just-In-Time Defect Prediction," *Proc. MSR*, 2022.
 2. Y. Kamei et al., "A Large-Scale Empirical Study of Just-in-Time Quality Assurance," *IEEE TSE*, 2013.
-3. ___
+3. S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," Proc. NeurIPS, 2017.
