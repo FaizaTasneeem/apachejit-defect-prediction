@@ -201,4 +201,4 @@ _Why the model flagged this commit:_ CatBoost flagged it because of several high
 
 1. H. Keshavarz and M. Nagappan, "ApacheJIT: A Large Dataset for Just-In-Time Defect Prediction," *Proc. MSR*, 2022.
 2. Y. Kamei et al., "A Large-Scale Empirical Study of Just-in-Time Quality Assurance," *IEEE TSE*, 2013.
-3. S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," Proc. NeurIPS, 2017.
+3. S. M. Lundberg and S.-I. Lee, "A Unified Approach to Interpreting Model Predictions," *Proc. NeurIPS*, 2017.
