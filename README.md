@@ -174,7 +174,10 @@ _Top features and what they mean:_
 
 ![SHAP waterfall plot](figures/shap_waterfall_fp.png)
 
-_Why the model flagged this commit:_ CatBoost flagged it for almost the same pattern (fix = 1 +3.53, ld = 95 +0.71, nf = 48 files +0.52, la = 117 +0.43, nuc = 50.33 +0.35), pushing the log-odds to 6.231. Only a long time since the files were last changed (age = 265.96, -0.20) nudged it slightly toward clean. Either this large fix was genuinely clean, or — because it was made in 2019 near the end of the dataset — a bug introduced by it had not been discovered yet.
+False Positive (`apache/cassandra`, commit ff73c33, 2019-01-22)
+*Actual: clean · Predicted probability: 0.998*
+
+_Why the model flagged this commit:_ CatBoost flagged it because of several high-risk signals (fix = 1 +3.53, ld = 95 +0.71, nf = 48 files +0.52, la = 117 +0.43, nuc = 50.33 +0.35), pushing the log-odds to 6.231. Only a long time since the files were last changed (age = 265.96, -0.20) nudged it slightly toward clean. Either this large fix was genuinely clean, or — because it was made in 2019 near the end of the dataset — a bug introduced by it had not been discovered yet.
 
 ---
 
